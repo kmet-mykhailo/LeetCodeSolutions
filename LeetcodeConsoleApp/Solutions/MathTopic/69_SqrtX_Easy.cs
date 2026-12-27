@@ -1,20 +1,8 @@
 namespace LeetcodeConsoleApp.Solutions.MathTopic;
 
-public class SqrtX : ISolution {
-    public void Run()
-    {
-        int[] inputs = [
-            //5, 8, 1, 0, 4,
-            2147395599
-        ];
-        foreach (var input in inputs)
-        {
-            var result = MySqrt(input);
-            Console.WriteLine(result);
-        }
-    }
-    
-    public int MySqrt(int x)
+public class SqrtX : ISolution<int,int>
+{
+    public int Solve(int x)
     {
         int left = 0, right = x;
         var result = 0;
