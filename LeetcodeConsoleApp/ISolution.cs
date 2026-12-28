@@ -5,7 +5,7 @@
         public void Run();
     }
 
-    public interface ISolution<TInput, TOutput>
+    public interface ISolution<in TInput, out TOutput>
     {
         TOutput Solve(TInput input);
     }
