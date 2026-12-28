@@ -1,6 +1,6 @@
 namespace LeetcodeConsoleApp.Solutions.BinarySearch
 {
-    public class FindPeakElementSolution : ISolution
+    public class FindPeakElementSolution : ISolution<int[], int>, ISolution
     {
         public void Run()
         {
@@ -11,14 +11,9 @@ namespace LeetcodeConsoleApp.Solutions.BinarySearch
             ];
             foreach (var input in inputs)
             {
-                int result = FindPeakElement(input);
+                int result = Solve(input);
                 Console.WriteLine($"Result {result}");
             }
-        }
-
-        private static int FindPeakElement(int[] nums)
-        {
-            return FindPeakElement(nums, 0, nums.Length - 1);
         }
 
         private static int FindPeakElement(int[] nums, int from, int to)
@@ -26,8 +21,14 @@ namespace LeetcodeConsoleApp.Solutions.BinarySearch
             if (from == to) return from;
 
             int middle = from + (to - from + 1) / 2;
-            if (nums[middle - 1] > nums[middle]) return FindPeakElement(nums, from, middle - 1);
-            else return FindPeakElement(nums, middle, to);
+            return nums[middle - 1] > nums[middle] 
+                ? FindPeakElement(nums, from, middle - 1) 
+                : FindPeakElement(nums, middle, to);
+        }
+
+        public int Solve(int[] nums)
+        {
+            return FindPeakElement(nums, 0, nums.Length - 1);
         }
     }
 }
