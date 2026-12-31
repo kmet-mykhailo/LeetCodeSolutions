@@ -47,9 +47,9 @@ public class NQueensSolution : ISolution<int, IList<IList<string>>>, ISolution
     private static bool IsSafeToPlaceQueen(char[][] board, int col, int row)
     {
         // check other cells of the same row
-        foreach (var column in board)
+        for (var column = 0; column < col; column++)
         {
-            if (column[row] == 'Q')
+            if (board[column][row] == 'Q')
             {
                 return false;
             }
